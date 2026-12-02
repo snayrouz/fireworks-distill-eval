@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- project additions ---
+.env
+.env.*
+!.env.example
+results/*
+!results/published/
+data/cache/
+data/train*.jsonl
+data/val*.jsonl
+runs/

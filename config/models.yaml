@@ -1,0 +1,19 @@
+# Roles for teacher data and evaluation. Prices: USD per 1M tokens, Fireworks
+# pricing page and docs, read 2026-12-02 (config/prices-2026-12-02.yaml).
+teacher:
+  model: accounts/fireworks/models/gpt-oss-120b
+  input_per_m: 0.15
+  output_per_m: 0.60
+  max_tokens: 4096
+  extra_body: {reasoning_effort: low}
+  price_source: config/prices-2026-12-02.yaml
+base:
+  # Option A base model (serverless). For option B this becomes the deployment of qwen3p6-35b-a3b.
+  model: accounts/fireworks/models/glm-5p3-flash
+  input_per_m: 0.15
+  output_per_m: 0.50
+  max_tokens: 2048
+  price_source: config/prices-2026-12-02.yaml
+tuned:
+  # Filled in after training: accounts/<ACCOUNT_ID>/models/<NEW_MODEL_ID> (kept out of git in results/)
+  model: null
