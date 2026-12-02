@@ -3,6 +3,7 @@
 serverless_inference_per_m:          # input / output
   accounts/fireworks/models/gpt-oss-120b: {input: 0.15, cached_input: 0.015, output: 0.60}
   accounts/fireworks/models/glm-5p3-flash: {input: 0.15, cached_input: 0.03, output: 0.50}   # also tuned LoRA via Specialized Model Inference
+  accounts/fireworks/models/deepseek-v4p1-flash: {input: 0.30, cached_input: 0.006, output: 1.20}
 serverless_training_per_m_tokens:    # billed per 1M tokens prefilled, sampled and trained
   accounts/fireworks/models/glm-5p3-flash: 8.89
   accounts/fireworks/models/qwen3p6-35b-a3b: 2.14

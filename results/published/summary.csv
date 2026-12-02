@@ -1,0 +1,4 @@
+role,model,n,http_ok,exact,valid,field_f1,p50_s,p95_s,usd_per_1k,avg_out_tokens,label,cut_off_by_cap,avg_reasoning_tokens
+base,accounts/fireworks/models/glm-5p3-flash,200,200,0.94,0.94,0.94,2.386374944999943,7.870023921000053,0.37497600000000003,686.34,"GLM 5.3 Flash, 2,048-token cap",11,538.13
+base_8k,accounts/fireworks/models/glm-5p3-flash,200,200,1.0,1.0,1.0,2.1935796170000117,8.971461442950105,0.40253849999999997,741.465,"GLM 5.3 Flash, 8,192-token cap",0,573.375
+teacher,accounts/fireworks/models/deepseek-v4p1-flash,200,200,0.98,0.995,0.98,0.6585746880000443,1.754691470249935,0.2702505,174.43,"DeepSeek V4.1 Flash, reasoning off",0,0.0

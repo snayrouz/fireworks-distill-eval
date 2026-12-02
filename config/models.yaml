@@ -1,11 +1,13 @@
 # Roles for teacher data and evaluation. Prices: USD per 1M tokens, Fireworks
 # pricing page and docs, read 2026-12-02 (config/prices-2026-12-02.yaml).
 teacher:
-  model: accounts/fireworks/models/gpt-oss-120b
-  input_per_m: 0.15
-  output_per_m: 0.60
+  # gpt-oss-120b is listed but returned 404 for this account on 2026-12-02. DeepSeek V4.1 Flash with
+  # reasoning off scored 5/5 on a probe at ~130 output tokens, 4-8x fewer than with reasoning on.
+  model: accounts/fireworks/models/deepseek-v4p1-flash
+  input_per_m: 0.30
+  output_per_m: 1.20
   max_tokens: 4096
-  extra_body: {reasoning_effort: low}
+  extra_body: {reasoning_effort: none}
   price_source: config/prices-2026-12-02.yaml
 base:
   # Option A base model (serverless). For option B this becomes the deployment of qwen3p6-35b-a3b.
@@ -13,6 +15,14 @@ base:
   input_per_m: 0.15
   output_per_m: 0.50
   max_tokens: 2048
+  price_source: config/prices-2026-12-02.yaml
+base_8k:
+  # Same base with an 8,192-token cap: at 2,048, 11 of 12 base misses ran out of tokens while reasoning.
+  # GLM 5.3 Flash is thinking-only; reasoning_effort=none returns HTTP 400.
+  model: accounts/fireworks/models/glm-5p3-flash
+  input_per_m: 0.15
+  output_per_m: 0.50
+  max_tokens: 8192
   price_source: config/prices-2026-12-02.yaml
 tuned:
   # Filled in after training: accounts/<ACCOUNT_ID>/models/<NEW_MODEL_ID> (kept out of git in results/)
